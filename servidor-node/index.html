@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sleep Street</title>
+    <meta
+      name="description"
+      content="Sleep Street ajuda viajantes a controlar orçamento, organizar bagagem e acompanhar reembolsos."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <span>Sleep Street</span>
+        </div>
+
+        <nav class="menu">
+          <a href="#sobre">Sobre</a>
+          <a href="#funcionalidades">Funcionalidades</a>
+          <a href="#escopo">Escopo</a>
+          <a href="#perfis">Perfis</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="btn btn-light" onclick="window.location.href='/login.html'">Entrar</button>
+          <button class="btn btn-primary" onclick="window.location.href='/cadastro.html'">Cadastrar</button>
+        </div>
+
+        <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-content">
+          <div class="hero-text">
+            <span class="badge">Planejamento inteligente para viagens</span>
+            <h1>Organize sua viagem sem perder o controle do orçamento.</h1>
+            <p>
+              Centralize gastos, receba recomendações por faixa de preço,
+              monte uma mala inteligente e acompanhe reembolsos em um só lugar.
+            </p>
+
+            <div class="cta-group">
+              <button class="btn btn-primary" onclick="window.location.href='/cadastro.html'">Começar agora</button>
+              <button class="btn btn-secondary" onclick="alert('Demonstração do Sleep Street')">Ver demonstração</button>
+            </div>
+
+            <ul class="hero-points">
+              <li>Controle financeiro em tempo real</li>
+              <li>Busca por locais com filtro de preço</li>
+              <li>Checklist automatizado de bagagem</li>
+            </ul>
+          </div>
+
+          <div class="hero-card">
+            <div class="card-header">
+              <span>Viagem atual</span>
+              <span class="status online">Ativa</span>
+            </div>
+
+            <h3>Florianópolis • 12 dias</h3>
+
+            <div class="budget-box">
+              <small>Orçamento total</small>
+              <strong>R$ 3.400,00</strong>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-info">
+                <span>Gastos</span>
+                <span>R$ 2.138,00</span>
+              </div>
+              <div class="progress-bar">
+                <span style="width: 63%"></span>
+              </div>
+            </div>
+
+            <div class="mini-stats">
+              <div>
+                <small>Transporte</small>
+                <strong>R$ 480</strong>
+              </div>
+              <div>
+                <small>Alimentação</small>
+                <strong>R$ 620</strong>
+              </div>
+              <div>
+                <small>Hospedagem</small>
+                <strong>R$ 1.038</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="container stats-grid">
+          <div class="stat-item">
+            <strong>+18 mil</strong>
+            <span>planejamentos no app</span>
+          </div>
+          <div class="stat-item">
+            <strong>4.8/5</strong>
+            <span>avaliação média</span>
+          </div>
+          <div class="stat-item">
+            <strong>2.1s</strong>
+            <span>tempo médio de busca</span>
+          </div>
+          <div class="stat-item">
+            <strong>99.5%</strong>
+            <span>disponibilidade esperada</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="sobre" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Sobre o produto</span>
+            <h2>Uma solução mobile para viajar com organização e segurança.</h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="info-card">
+              <h3>Problema</h3>
+              <p>
+                Viajantes enfrentam dificuldades para controlar gastos, organizar
+                passeios, montar malas e resolver imprevistos sem perder
+                o foco da viagem.
+              </p>
+            </div>
+
+            <div class="info-card">
+              <h3>Objetivo</h3>
+              <p>
+                Oferecer uma plataforma móvel para gestão de viagens, com
+                orçamento pessoal, recomendação de locais, checklist e suporte
+                para reembolsos.
+              </p>
+            </div>
+
+            <div class="info-card">
+              <h3>Valor</h3>
+              <p>
+                Reduzir estresse, evitar desperdícios financeiros e oferecer
+                uma experiência mais segura, clara e prática para o viajante.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="funcionalidades" class="section alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Funcionalidades principais</span>
+            <h2>O que o sistema entrega na versão inicial.</h2>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="icon">💳</div>
+              <h3>Gestão financeira</h3>
+              <p>
+                Registre despesas por categoria e acompanhe o saldo disponível
+                em tempo real.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="icon">📍</div>
+              <h3>Busca por locais</h3>
+              <p>
+                Filtre restaurantes, hotéis, mercados e atrações por faixa de
+                preço e avaliação.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="icon">🧳</div>
+              <h3>Checklist de bagagem</h3>
+              <p>
+                Gere itens com base em clima, duração e tipo de viagem,
+                personalizando a mala.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="icon">🛠️</div>
+              <h3>Solicitação de reembolso</h3>
+              <p>
+                Crie chamados para imprevistos e acompanhe o status da
+                solicitação com a documentação enviada.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container dashboard-demo">
+          <div class="section-head">
+            <span class="eyebrow">Dashboard inicial</span>
+            <h2>Visão rápida do painel do viajante.</h2>
+          </div>
+
+          <div class="dashboard">
+            <aside class="sidebar">
+              <div class="sidebar-item active">Visão geral</div>
+              <div class="sidebar-item">Viagens</div>
+              <div class="sidebar-item">Despesas</div>
+              <div class="sidebar-item">Bagagem</div>
+              <div class="sidebar-item">Reembolso</div>
+            </aside>
+
+            <div class="dashboard-panel">
+              <div class="panel-top">
+                <div>
+                  <small>Saldo disponível</small>
+                  <h3>R$ 1.262,00</h3>
+                </div>
+                <button class="btn btn-primary small">Lançar gasto</button>
+              </div>
+
+              <div class="cards-mini">
+                <div class="mini-panel">
+                  <span>Despesas</span>
+                  <strong>R$ 2.138</strong>
+                </div>
+                <div class="mini-panel">
+                  <span>Locais salvos</span>
+                  <strong>24</strong>
+                </div>
+                <div class="mini-panel">
+                  <span>Checklist</span>
+                  <strong>17/28</strong>
+                </div>
+              </div>
+
+              <div class="calculator">
+                <h4>Simulador de orçamento</h4>
+
+                <div class="form-row">
+                  <label for="budget">Orçamento total</label>
+                  <input id="budget" type="number" value="3400" min="0" />
+                </div>
+
+                <div class="form-row">
+                  <label for="spent">Gastos atuais</label>
+                  <input id="spent" type="number" value="2138" min="0" />
+                </div>
+
+                <div class="result-box">
+                  <span>Restante</span>
+                  <strong id="result">R$ 1.262,00</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="escopo" class="section alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Escopo do MVP</span>
+            <h2>O que o sistema faz e o que fica fora desta versão.</h2>
+          </div>
+
+          <div class="scope-grid">
+            <div class="scope-box included">
+              <h3>Incluído</h3>
+              <ul>
+                <li>Cadastro e autenticação segura</li>
+                <li>Criação e gerenciamento de viagens</li>
+                <li>Controle de despesas por categoria</li>
+                <li>Busca por locais com filtros</li>
+                <li>Checklist inteligente de bagagem</li>
+                <li>Solicitação e acompanhamento de reembolso</li>
+              </ul>
+            </div>
+
+            <div class="scope-box excluded">
+              <h3>Excluído</h3>
+              <ul>
+                <li>Pagamento bancário direto</li>
+                <li>Integração com gateways de estorno</li>
+                <li>Rede social corporativa em tempo real</li>
+                <li>Entrega de produtos ou logística financeira externa</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="perfis" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Perfis de usuários</span>
+            <h2>Quem usa o sistema e como ele interage.<h2>

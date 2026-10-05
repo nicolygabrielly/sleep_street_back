@@ -1,0 +1,343 @@
+.viagens-section {
+    padding: 40px 0;
+    min-height: calc(100vh - 76px);
+  }
+  
+  .section-header {
+    margin-bottom: 40px;
+  }
+  
+  .section-header h1 {
+    margin: 0 0 8px;
+    font-size: 2rem;
+    letter-spacing: -0.03em;
+  }
+  
+  .section-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  
+  .filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--muted);
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+  }
+  
+  .filter-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  
+  .filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  
+  .trips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  
+  .trip-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.2s ease;
+  }
+  
+  .trip-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+  }
+  
+  .trip-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  
+  .trip-title {
+    margin: 0;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+  }
+  
+  .trip-type {
+    display: inline-flex;
+    padding: 0.38rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  
+  .trip-type.lazer {
+    background: rgba(27, 191, 122, 0.12);
+    color: var(--success);
+  }
+  
+  .trip-type.negocios {
+    background: rgba(244, 185, 66, 0.12);
+    color: var(--warning);
+  }
+  
+  .trip-status {
+    display: inline-flex;
+    padding: 0.38rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-left: 8px;
+  }
+  
+  .trip-status.active {
+    background: rgba(47, 111, 237, 0.12);
+    color: var(--primary);
+  }
+  
+  .trip-status.completed {
+    background: rgba(27, 191, 122, 0.12);
+    color: var(--success);
+  }
+  
+  .trip-status.cancelled {
+    background: rgba(239, 93, 93, 0.12);
+    color: #ef5d5d;
+  }
+  
+  .trip-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .trip-info-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  
+  .trip-info-row strong {
+    color: var(--text);
+  }
+  
+  .budget-display {
+    background: var(--card-soft);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  
+  .budget-label {
+    display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+  }
+  
+  .budget-value {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  
+  .trip-actions {
+    display: flex;
+    gap: 8px;
+  }
+  
+  .action-btn {
+    flex: 1;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.2s ease;
+  }
+  
+  .action-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  
+  .action-btn.danger {
+    color: #ef5d5d;
+  }
+  
+  .action-btn.danger:hover {
+    border-color: #ef5d5d;
+  }
+  
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .modal.active {
+    display: flex;
+  }
+  
+  .modal-content {
+    background: white;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+  
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .modal-header h2 {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+  
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--muted);
+    transition: 0.2s ease;
+  }
+  
+  .close-btn:hover {
+    color: var(--text);
+  }
+  
+  .trip-form {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .form-group label {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem;
+    font-size: 0.95rem;
+    background: #fafbff;
+    font-family: inherit;
+    transition: 0.2s ease;
+  }
+  
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.08);
+  }
+  
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  
+  .form-actions button {
+    flex: 1;
+  }
+  
+  .avatar-small {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+  
+  .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  
+  @media (max-width: 768px) {
+    .trips-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .section-header h1 {
+      font-size: 1.6rem;
+    }
+  
+    .modal-content {
+      width: 95%;
+      max-height: 95vh;
+    }
+  }

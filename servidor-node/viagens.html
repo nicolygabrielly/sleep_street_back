@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sleep Street | Minhas Viagens</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/viagens.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav">
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <span>Sleep Street</span>
+        </div>
+
+        <nav class="menu">
+          <a href="/index.html">Home</a>
+          <a href="/viagens.html" class="active">Minhas Viagens</a>
+          <a href="#">Despesas</a>
+          <a href="#">Bagagem</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="btn btn-primary" onclick="openNewTripModal()">+ Nova Viagem</button>
+          <div class="user-profile">
+            <div class="avatar-small">N</div>
+            <span>nicoly gabrielly</span>
+          </div>
+        </div>
+
+        <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="viagens-section">
+        <div class="container">
+          <div class="section-header">
+            <h1>Minhas Viagens</h1>
+            <p>Crie, edite, parametrize e acompanhe suas viagens</p>
+          </div>
+
+          <!-- Filtros -->
+          <div class="filters">
+            <button class="filter-btn active" onclick="filterTrips('all')">Todas</button>
+            <button class="filter-btn" onclick="filterTrips('active')">Ativas</button>
+            <button class="filter-btn" onclick="filterTrips('completed')">Concluídas</button>
+            <button class="filter-btn" onclick="filterTrips('cancelled')">Canceladas</button>
+          </div>
+
+          <!-- Lista de viagens -->
+          <div class="trips-grid" id="tripsContainer">
+            <!-- Viagens aparecerão aqui -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal de Nova Viagem -->
+    <div id="tripModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Nova Viagem</h2>
+          <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+
+        <form id="tripForm" class="trip-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tripName">Nome da Viagem</label>
+              <input
+                type="text"
+                id="tripName"
+                placeholder="Ex: Florianópolis 2026"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="tripType">Tipo de Viagem (RF02)</label>
+              <select id="tripType" required>
+                <option value="lazer">Lazer</option>
+                <option value="negocios">Negócios</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="destination">Destino</label>
+              <input
+                type="text"
+                id="destination"
+                placeholder="Ex: Florianópolis, SC"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="startDate">Data de Início</label>
+              <input type="date" id="startDate" required />
+            </div>
+
+            <div class="form-group">
+              <label for="endDate">Data de Término</label>
+              <input type="date" id="endDate" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="budget">Orçamento Total (RFN 02.01)</label>
+              <input
+                type="number"
+                id="budget"
+                placeholder="Ex: 3400"
+                min="0"
+                step="0.01"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="description">Descrição (opcional)</label>
+              <textarea
+                id="description"
+                placeholder="Adicione detalhes sobre sua viagem"
+                rows="3"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-light" onclick="closeModal()">
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary">
+              Salvar Viagem
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal de Editar Viagem -->
+    <div id="editModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Editar Viagem</h2>
+          <button class="close-btn" onclick="closeEditModal()">&times;</button>
+        </div>
+
+        <form id="editForm" class="trip-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editTripName">Nome da Viagem</label>
+              <input type="text" id="editTripName" required />
+            </div>
+
+            <div class="form-group">
+              <label for="editTripType">Tipo de Viagem</label>
+              <select id="editTripType" required>
+                <option value="lazer">Lazer</option>
+                <option value="negocios">Negócios</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editDestination">Destino</label>
+              <input type="text" id="editDestination" required />
+            </div>
+
+            <div class="form-group">
+              <label for="editBudget">Orçamento Total</label>
+              <input
+                type="number"
+                id="editBudget"
+                min="0"
+                step="0.01"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-light" onclick="closeEditModal()">
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary">
+              Atualizar Viagem
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="./js/viagens.js"></script>
+  </body>
+</html>
