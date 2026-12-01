@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleep Street - Estabelecimentos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/estabelecimentos.css" />
+</head>
+
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="topbar">
+    <div class="container nav">
+
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <span>Sleep Street</span>
+      </div>
+
+      <nav class="menu">
+        <a href="./index.html">Início</a>
+        <a href="./viagens.html">Viagens</a>
+        <a href="./estabelecimentos.html" class="active-link">Estabelecimentos</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-light" onclick="window.location.href='./login.html'">
+          Entrar
+        </button>
+        <button class="btn btn-primary" onclick="window.location.href='./cadastro.html'">
+          Cadastrar
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+
+        <div class="section-head">
+          <span class="eyebrow">RF03 • Recomendação e Busca</span>
+          <h2>Encontre estabelecimentos pela sua faixa de preço.</h2>
+          <p>
+            Filtre restaurantes, mercados, atrações e hospedagens de acordo com seu orçamento e avaliação.
+          </p>
+        </div>
+
+        <!-- BARRA DE FILTROS -->
+        <div class="filtros-container">
+          <div class="filtro-item busca-wrap">
+            <label for="inputBusca">Nome do estabelecimento</label>
+            <input 
+              type="text" 
+              id="inputBusca" 
+              placeholder="Ex: Cantina, Museu, Hotel..." 
+            />
+          </div>
+
+          <div class="filtro-item">
+            <label for="selectCategoria">Categoria</label>
+            <select id="selectCategoria">
+              <option value="">Todas</option>
+              <option value="restaurante">Restaurantes</option>
+              <option value="mercado">Mercados</option>
+              <option value="atracao">Atrações</option>
+              <option value="hospedagem">Hospedagens</option>
+            </select>
+          </div>
+
+          <div class="filtro-item">
+            <label for="selectPreco">Faixa de preço</label>
+            <select id="selectPreco">
+              <option value="">Qualquer preço</option>
+              <option value="$">$ (Econômico)</option>
+              <option value="$$">$$ (Moderado)</option>
+              <option value="$$$">$$$ (Alto)</option>
+            </select>
+          </div>
+
+          <div class="filtro-item">
+            <label for="selectAvaliacao">Avaliação mínima</label>
+            <select id="selectAvaliacao">
+              <option value="">Todas as notas</option>
+              <option value="4.5">⭐ 4.5 ou mais</option>
+              <option value="4.0">⭐ 4.0 ou mais</option>
+              <option value="3.0">⭐ 3.0 ou mais</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- LISTA DE RESULTADOS -->
+        <div id="listaEstabelecimentos" class="estabelecimentos-grid">
+          <!-- Os cards são carregados aqui pelo JavaScript -->
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <span>Sleep Street</span>
+      </div>
+      <p>Planeje melhor. Viaje tranquilo.</p>
+      <p>&copy; 2026 Sleep Street. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="./js/estabelecimentos.js"></script>
+</body>
+</html>

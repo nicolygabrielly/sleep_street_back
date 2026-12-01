@@ -1,0 +1,140 @@
+.active-link {
+    font-weight: 700;
+    color: #2563eb;
+  }
+  
+  .filtros-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 16px;
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    margin-bottom: 32px;
+  }
+  
+  .filtro-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .filtro-item label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+  }
+  
+  .filtro-item input,
+  .filtro-item select {
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: #0f172a;
+    background-color: #f8fafc;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  
+  .filtro-item input:focus,
+  .filtro-item select:focus {
+    outline: none;
+    border-color: #2563eb;
+    background-color: #ffffff;
+  }
+  
+  .estabelecimentos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  
+  .estab-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  .estab-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+  }
+  
+  .estab-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  
+  .estab-categoria {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+  
+  .estab-nota {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #0f172a;
+  }
+  
+  .estab-card h3 {
+    font-size: 1.15rem;
+    margin: 0 0 8px 0;
+    color: #0f172a;
+  }
+  
+  .estab-cidade {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 16px;
+  }
+  
+  .estab-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+  }
+  
+  .estab-preco {
+    font-weight: 800;
+    font-size: 1rem;
+    color: #16a34a;
+  }
+  
+  .mensagem-vazia {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    background: #f8fafc;
+    border-radius: 16px;
+    color: #64748b;
+  }
+  
+  @media (max-width: 900px) {
+    .filtros-container {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .filtros-container {
+      grid-template-columns: 1fr;
+    }
+  }
